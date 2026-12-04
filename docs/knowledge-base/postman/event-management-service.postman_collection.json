@@ -1,0 +1,472 @@
+{
+  "info": {
+    "name": "event-management-service (Pratham / Shiksha)",
+    "description": "Generated from tekdi/event-management-service@8cac78c (branch main) on 2026-12-04.\n\nbaseUrl points at the service directly (port 3000) and already includes the /event-service prefix. Through shiksha-middleware, use the front door's host with the same /event-service paths. Set variables locally; never commit tokens. No request or response examples are included. Do not point baseUrl at production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/event-service",
+      "description": "Service base URL including the global prefix"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "description": "Keycloak access token — set locally, never commit"
+    }
+  ],
+  "item": [
+    {
+      "name": "app",
+      "item": [
+        {
+          "name": "GET /event-service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [],
+              "variable": []
+            },
+            "description": "Handler: AppController.getWelcome() — src/app.controller.ts:8\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "attendance",
+      "item": [
+        {
+          "name": "POST /event-service/attendance/v1/markeventattendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Decoded (not verified) by this service to read the user ID; verified by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/v1/markeventattendance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance",
+                "v1",
+                "markeventattendance"
+              ],
+              "variable": []
+            },
+            "description": "Handler: EventAttendance.markEventAttendance() — src/modules/attendance/attendance.controller.ts:26\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "attendees",
+      "item": [
+        {
+          "name": "POST /event-service/attendees/v1/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Decoded (not verified) by this service to read the user ID; verified by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendees/v1/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendees",
+                "v1",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AttendeesController.create() — src/modules/attendees/attendees.controller.ts:33\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /event-service/attendees/v1/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendees/v1/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendees",
+                "v1",
+                "list"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AttendeesController.searchAttendees() — src/modules/attendees/attendees.controller.ts:53\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /event-service/attendees/v1",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/attendees/v1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendees",
+                "v1"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AttendeesController.update() — src/modules/attendees/attendees.controller.ts:71\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /event-service/attendees/v1",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Required by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendees/v1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendees",
+                "v1"
+              ],
+              "variable": []
+            },
+            "description": "Handler: AttendeesController.remove() — src/modules/attendees/attendees.controller.ts:83\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "item": [
+        {
+          "name": "POST /event-service/event/v1/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Decoded (not verified) by this service to read the user ID; verified by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/event/v1/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "v1",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: EventController.create() — src/modules/event/event.controller.ts:58\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /event-service/event/v1/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Decoded (not verified) by this service to read the user ID; verified by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/event/v1/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "v1",
+                "list"
+              ],
+              "variable": []
+            },
+            "description": "Handler: EventController.findAll() — src/modules/event/event.controller.ts:87\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /event-service/event/v1/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text",
+                "description": "Decoded (not verified) by this service to read the user ID; verified by shiksha-middleware"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/event/v1/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "event",
+                "v1",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Required path parameter (event repetition ID)"
+                }
+              ]
+            },
+            "description": "Handler: EventController.updateEvent() — src/modules/event/event.controller.ts:110\nVia front door: yes.\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "role-permission",
+      "item": [
+        {
+          "name": "POST /event-service/role-permission/create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "create"
+              ],
+              "variable": []
+            },
+            "description": "Handler: RolePermissionMappingController.createPermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:12\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /event-service/role-permission/get",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "get"
+              ],
+              "variable": []
+            },
+            "description": "Handler: RolePermissionMappingController.getPermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:24\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /event-service/role-permission/update",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "update"
+              ],
+              "variable": []
+            },
+            "description": "Handler: RolePermissionMappingController.updatePermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:37\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /event-service/role-permission/delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "delete"
+              ],
+              "variable": []
+            },
+            "description": "Handler: RolePermissionMappingController.deletePermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:48\nVia front door: no (internal only).\nNo example payload is included; take payloads from the DTO tables or the Swagger examples in src/modules/event/dto/*-example.ts. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
